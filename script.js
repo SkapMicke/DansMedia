@@ -394,14 +394,14 @@ function renderAlbums() {
   const albums = PORTFOLIO_ALBUMS.filter(a => {
     if (normActiveFilter === 'all') return true;
     const t = (a.type || '').toString().trim().toLowerCase();
-    return t === normActiveFilter;
+    return t === normActiveFilter || a.id === normActiveFilter;
   });
   console.debug("renderAlbums: found albums count=", albums.length);
 
   albums.forEach(album => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "albumCard";
+    btn.className = album.featured ? "albumCard albumCard--featured" : "albumCard";
     btn.dataset.type = album.type;
 
     btn.innerHTML = `
@@ -427,10 +427,10 @@ function renderAlbums() {
         th.appendChild(w);
         // Add 'NY' badge for newly added albums
         try {
-          if (['engdahls', 'streaks', 'martinez'].includes(album.id)) {
+          if (album.featured || ['engdahls', 'streaks', 'martinez'].includes(album.id)) {
             const b = document.createElement('span');
             b.className = 'albumCard__badge albumCard__badge--new';
-            b.textContent = 'NYTT BAND';
+            b.textContent = album.featured ? 'NYTT ALBUM' : 'NYTT BAND';
             th.appendChild(b);
           }
         } catch (e) {}
@@ -1054,6 +1054,138 @@ function renderMedia(album, items, { resetPage = true } = {}) {
 
 // 1) Definiera album + media (lägg bara in dina filer här)
 const PORTFOLIO_ALBUMS = [
+  {
+    id: "lasse-stefanz",
+    title: "Lasse Stefanz",
+    type: "bild",
+    featured: true,
+    desc: "Bilder från Lasse Stefanz.",
+    thumb: "assets/portfolio/LasseStefanz/grupp.png",
+    items: [
+      { kind: "image", src: "assets/portfolio/LasseStefanz/12212.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/123.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/1234.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/12345.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/357c9348-3625-44e8-b3fa-da10c47d15fc.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/asdda.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/at.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/bassist.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/cdc68c3d-1b18-4e74-b869-5bc1bb5d653e.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/db7b8de9-b178-4a97-bca6-3d9921ff48d2.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Deseert.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03785.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03788.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03796.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03797.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03814.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03820.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03823.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03838.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03846.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03968.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC03976.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04000.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04010.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04018.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04043.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04048.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04066.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04072.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04088.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04102.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04107.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04118.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04127.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04132.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04162.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04208.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04325.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04359.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04392.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04542.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04544.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04562.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04597.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04618.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04659.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04687.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC04699.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05158.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05175.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05198.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05211.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05213.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05242.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05248.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05253.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05260.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05720.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05724.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05771.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05811.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05816.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05824.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05834.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05842.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/DSC05928.JPG", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/fa20c2c7-77bb-4c57-a76e-879b56e388bb.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Maxi.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Maxii.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/maxiiii_.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Monia.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Olle.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/olleochmonia.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Ollr.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Skärmbild 2026-09-27 192849.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Skärmbild 2026-09-27 220614.png", title: "Lasse Stefanz" },
+      { kind: "image", src: "assets/portfolio/LasseStefanz/Skärmbild 2026-09-27 221253.png", title: "Lasse Stefanz" }
+    ]
+  },
+  {
+    id: "northlake-shivers",
+    title: "Northlake Shivers",
+    type: "bild",
+    featured: true,
+    desc: "Bilder från Northlake Shivers.",
+    thumb: "assets/portfolio/NorthLake Shivers/north.png",
+    items: [
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/123.png", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/123123.png", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/123123123.png", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/1231232313.png", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/232fc083-bbe6-479e-ae4d-c160c3378838.png", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/d9b45b90-e748-404d-9bcd-693a44361686.png", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04714.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04724.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04726.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04730.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04739.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04776.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04783.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04784.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04806.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04816.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04822.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04824.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04851.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04858.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04866.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04870.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04881.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04928.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04955.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC04970.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05100.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05260.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05287.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05451.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05614.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05620.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05720.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/DSC05724.JPG", title: "Northlake Shivers" },
+      { kind: "image", src: "assets/portfolio/NorthLake Shivers/north.png", title: "Northlake Shivers" }
+    ]
+  },
   {
     id: "streaplers",
     title: "Streaplers",

@@ -3057,3 +3057,64 @@ picture{
     max-height:145px !important;
   }
 }
+
+/* Highlight the latest portfolio albums. */
+.albumCard--featured {
+  grid-column: span 2;
+  border: 1px solid rgba(211,161,92,.65);
+  background: linear-gradient(145deg, rgba(211,161,92,.16), rgba(255,255,255,.04));
+  box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 0 24px rgba(211,161,92,.10);
+}
+.albumCard--featured:hover,
+.albumCard--featured:focus-visible {
+  border-color: var(--a1);
+  outline: 2px solid var(--a1);
+  outline-offset: 3px;
+}
+.albumCard--featured .albumCard__thumb,
+.albumCard--featured .albumCard__thumb img {
+  height: 260px !important;
+  max-height: 260px !important;
+}
+.albumCard--featured .albumCard__title {
+  color: var(--a1);
+  font-size: clamp(21px, 2.5vw, 30px);
+}
+.albumCard--featured .albumCard__badge--new {
+  color: #14110d;
+  background: var(--a1);
+  text-shadow: none;
+  border-color: var(--a1);
+}
+.albumCard--featured .albumCard__badge--new::after { display: none; }
+@media (min-width: 641px) and (max-width: 980px) {
+  .albumCard--featured { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .albumCard--featured .albumCard__thumb,
+  .albumCard--featured .albumCard__thumb img {
+    height: 210px !important;
+    max-height: 210px !important;
+  }
+}
+/* New band filters match the featured album cards. */
+.filter--featured {
+  border-color: rgba(211,161,92,.65);
+  background: rgba(211,161,92,.12);
+  color: var(--a1);
+}
+.filter__new {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--a1);
+  color: #14110d;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.filter--featured:focus-visible {
+  outline: 2px solid var(--a1);
+  outline-offset: 3px;
+}
