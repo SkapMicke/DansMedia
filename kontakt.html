@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Kontakt – Simons DansMedia AB</title>
-  <meta name="description" content="Kontakta Dansmedia för frågor om videor, bilder, livefoto eller hemsidor för er band. Snabb respons inom 12 timmar." />
+  <meta name="description" content="Kontakta Simon Rosenius direkt via telefon eller e-post om foto, film, grafisk design eller hemsidor." />
   <meta name="theme-color" content="#0b0c10" />
   <meta property="og:title" content="Kontakt – Dansmedia" />
-  <meta property="og:description" content="Kontakta oss för offert och frågor om marknadsföringsmaterial för er band." />
+  <meta property="og:description" content="Ring eller mejla Simon Rosenius direkt om frågor eller offert." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="sv_SE" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,13 +46,13 @@
       <nav class="nav" aria-label="Huvudmeny">
        <a href="index.html">Hem</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="dokumentation.html">Videor</a>
         <a href="tjanster.html">Dokumentation & Media</a>
         <a href="om-mig.html">Om mig</a>
-        <a href="kontakt.html" class="btn btn--small">Kontakt</a>
+        <a href="kontakt.html" class="btn btn--small">Kontakta mig</a>
       </nav>
 
       <div class="header__actions">
+        <a class="header__contact btn btn--small" href="kontakt.html">Kontakta mig</a>
         <button class="menuBtn" id="menuBtn" type="button" aria-label="Öppna meny" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -63,10 +63,9 @@
       <div class="container mobileNav__inner">
        <a href="index.html">Hem</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="dokumentation.html">Videor</a>
         <a href="tjanster.html">Dokumentation & Media</a>
         <a href="om-mig.html">Om mig</a>
-        <a href="kontakt.html" class="btn">Kontakt</a>
+        <a href="kontakt.html" class="btn">Kontakta mig</a>
       </div>
     </div>
   </header>
@@ -75,16 +74,15 @@
     <!-- Contact -->
     <section class="section">
       <div class="container">
-        <div class="contact">
+        <div class="contact contact--direct">
           <div class="contact__left">
-            <h1>Kontakt</h1>
+            <h1>Kontakta mig</h1>
             <p class="muted">
-              Kontakta mig för frågor eller offert. Skriv gärna vad ni behöver hjälp med.
+              Ring eller mejla mig direkt om du har frågor eller vill prata om ett uppdrag. Berätta gärna vad du behöver hjälp med.
             </p>
 
-            <!-- Kontaktkort -->
             <div class="contactInfoCard">
-              <div class="muted tiny">Kontakt:</div>
+              <div class="muted tiny">Direktkontakt</div>
               <div class="contactInfoCard__name">Simon Rosenius</div>
 
               <div class="contactInfoCard__row">
@@ -98,101 +96,26 @@
               </div>
 
               <div class="contactInfoCard__actions">
-                <a class="btn btn--ghost" href="tel:+46700984595">Ring</a>
-                <a class="btn btn--ghost" href="mailto:dansmedian@gmail.com">Mail</a>
-                <button class="btn btn--ghost" id="copyEmailBtn" type="button">Kopiera mail</button>
+                <a class="btn" href="tel:+46700984595">Ring Simon</a>
+                <a class="btn btn--ghost" href="mailto:dansmedian@gmail.com">Skicka e-post</a>
               </div>
             </div>
 
-            <!-- Lite extra info på sidan -->
             <div class="infoGrid">
               <div class="infoItem">
                 <div class="infoItem__t">Svarstid</div>
                 <div class="muted">Inom 12 timmar.</div>
               </div>
               <div class="infoItem">
-                <div class="infoItem__t">Pris</div>
-                <div class="muted">Efter era behov - kontakta mig.</div>
+                <div class="infoItem__t">Offert</div>
+                <div class="muted">Priset anpassas efter uppdraget.</div>
               </div>
               <div class="infoItem">
-                <div class="infoItem__t">Leverans</div>
-                <div class="muted">Redo att posta i rätt format.</div>
+                <div class="infoItem__t">Bra att nämna</div>
+                <div class="muted">Datum, plats och vad du behöver hjälp med.</div>
               </div>
             </div>
           </div>
-
-          <!-- Form -->
-          <form class="form" id="contactForm"
-            action="https://formspree.io/f/xdagodey"
-            method="POST"
-            novalidate>
-
-            <div class="form__row">
-              <label>
-                Namn
-                <input name="name" type="text" placeholder="Ditt namn" required />
-              </label>
-
-              <label>
-                E-post
-                <input name="email" type="email" placeholder="din@mail.se" required />
-              </label>
-
-              <label>
-                Telefon (valfritt)
-                <input
-                  name="phone"
-                  type="tel"
-                  placeholder="070 123 45 67"
-                  autocomplete="tel"
-                  inputmode="tel"
-                />
-              </label>
-
-              <label>
-                Datum eller period (valfritt)
-                <input name="date" type="text" placeholder="Till exempel 14 juni eller sommaren 2026" />
-              </label>
-
-              <label>
-                Plats (valfritt)
-                <input name="location" type="text" placeholder="Ort eller evenemang" autocomplete="address-level2" />
-              </label>
-            </div>
-
-
-            <label>
-              Vad gäller det?
-              <select name="topic" required>
-                <option value="" selected disabled>Välj…</option>
-                <option value="video">Video</option>
-                <option value="bild">Bilder</option>
-                <option value="content">Löpande content</option>
-                <option value="webb">Hemsideskapande</option>
-                <option value="annat">Annat</option>
-              </select>
-            </label>
-
-            <label>
-              Maxbudget (valfritt)
-              <div class="inputWithSuffix">
-                <input name="budget" type="number" min="0" step="500" placeholder="Till exempel 15000" inputmode="numeric" />
-                <span>kr</span>
-              </div>
-            </label>
-
-            <label>
-              Meddelande
-              <textarea name="message" rows="6" placeholder="Antal spelningar, datum/ort, önskemål…" required></textarea>
-            </label>
-
-            <div class="form__actions">
-              <button class="btn" type="submit">Skicka</button>
-              <span class="muted tiny" id="formStatus" aria-live="polite"></span>
-            </div>
-
-          </form>
-
         </div>
       </div>
     </section>
@@ -252,10 +175,9 @@
           <div class="footer__heading">Navigering</div>
           <a href="index.html">Hem</a>
           <a href="portfolio.html">Portfolio</a>
-          <a href="dokumentation.html">Videor</a>
           <a href="/tjanster">Dokumentation & Media</a>
           <a href="om-mig.html">Om mig</a>
-          <a href="kontakt.html">Kontakt</a>
+          <a href="kontakt.html">Kontakta mig</a>
         </div>
 
         <div class="footer__col">

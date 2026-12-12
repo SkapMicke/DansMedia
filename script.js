@@ -2217,7 +2217,7 @@ async function initPortfolio() {
 }
 
 // Kör init
-initPortfolio();
+if (!document.querySelector(".photo-portfolio")) initPortfolio();
 
 // safety re-render a short time later in case manifests or async loads finish after initial render
 setTimeout(() => {

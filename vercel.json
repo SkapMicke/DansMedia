@@ -1,4 +1,5 @@
 {
+  "buildCommand": "npm run build",
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/tjanster.html", "destination": "/tjanster", "permanent": true },
@@ -6,6 +7,7 @@
     { "source": "/portfolio.html", "destination": "/portfolio", "permanent": true },
     { "source": "/om-mig.html", "destination": "/om-mig", "permanent": true },
     { "source": "/kontakt.html", "destination": "/kontakt", "permanent": true },
+    { "source": "/dokumentation.html", "destination": "/tjanster", "permanent": true },
 
     { "source": "/tjanster/video", "destination": "/tjanster#video", "permanent": true },
     { "source": "/tjanster/grafiskt", "destination": "/tjanster#bilder", "permanent": true },

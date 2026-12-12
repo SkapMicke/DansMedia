@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "@vercel/analytics": "^1.6.1"
+  },
+  "scripts": {
+    "build": "node scripts/build-portfolio.mjs"
   }
 }
