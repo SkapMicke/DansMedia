@@ -3,3 +3,6 @@ assets/portfolio/Engdahls/Engdahlz.mp4
 
 # Stora videofiler
 
+# Genereras av npm run build
+assets/portfolio-previews/
+

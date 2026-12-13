@@ -1,6 +1,21 @@
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => Array.from(el.querySelectorAll(q));
 
+(() => {
+  const menuButton = $("#menuBtn");
+  const mobileNav = $("#mobileNav");
+  if (!menuButton || !mobileNav) return;
+
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") === "false";
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Stäng meny" : "Öppna meny");
+    menuButton.classList.toggle("is-open", open);
+    mobileNav.classList.toggle("is-open", open);
+    mobileNav.setAttribute("aria-hidden", String(!open));
+  });
+})();
+
 
 /* =========================
    SCROLL TO TOP BUTTON
@@ -1916,103 +1931,6 @@ document.addEventListener("click", (e) => {
 // Live Foto – auto från manifest
 // ===============================
 
-// Fallback-lista om manifest inte kan hämtas (t.ex. om du öppnar sidan via file://)
-// Håll denna i sync med assets/portfolio/albums/livefoto/manifest.json
-const LIVEFOTO_FILES_FALLBACK = [
-  "_DSC0319.JPG",
-  "_DSC0330.JPG",
-  "_DSC0448.JPG",
-  "DSC_0008.JPG",
-  "DSC_0010.JPG",
-  "DSC_0113.JPG",
-  "DSC_0200.JPG",
-  "DSC_0281.JPG",
-  "DSC_0311.JPG",
-  "DSC01457_resultat.png",
-  "DSC01465_resultat.png",
-  "DSC01534_resultat.png",
-  "DSC01546_resultat.png",
-  "DSC01582_resultat.png",
-  "DSC01597_resultat.png",
-  "DSC01605_resultat.png",
-  "DSC01610_resultat.png",
-  "DSC01625_resultat.png",
-  "DSC01654_resultat.png",
-  "DSC01656_resultat.png",
-  "DSC01766_resultat.png",
-  "DSC01769_resultat.png",
-  "DSC01771_resultat.png",
-  "DSC01779_resultat.png",
-  "DSC01792_resultat.png",
-  "DSC08600.JPG",
-  "DSC08612.JPG",
-  "DSC08629.JPG",
-  "DSC08638.JPG",
-  "DSC09111.JPG",
-  "DSC09813.JPG",
-  "SoundersBirka (96).JPG",
-  "SoundersBirka (97).JPG",
-  "SoundersBirka (100).JPG",
-  "SoundersBirka (112).JPG",
-  "SoundersBirka (243).JPG",
-  "SoundersBirka (507).JPG",
-  "SoundersBirka (515).JPG",
-  "SoundersBirka (525).JPG",
-  "SoundersBirka (553).JPG",
-  "SoundersBirka (567).JPG",
-  "SoundersBirka (571).JPG",
-  "SoundersBirka (589).JPG",
-];
-
-// Hämtar livefoto-items från manifest (rekommenderat)
-// Robust fallback: LIVEFOTO_FILES_FALLBACK (så funkar även utan lokal server)
-async function createLiveFotoItems() {
-  const basePath = "assets/portfolio/albums/livefoto/";
-  const manifestUrl = `${basePath}manifest.json`;
-
-  const isFileProtocol = typeof location !== "undefined" && location.protocol === "file:";
-
-  // Cache-bust så nya uppladdningar syns direkt efter refresh.
-  // OBS: På file:// fungerar querystring ofta inte för lokala filer.
-  const bust = isFileProtocol ? "" : `?v=${Date.now()}`;
-
-  const toItems = (files, titlePrefix) => {
-    const safeFiles = (Array.isArray(files) ? files : [])
-      .map(f => (typeof f === "string" ? f.trim() : ""))
-      .filter(Boolean);
-
-    const prefix = (titlePrefix || "Live Foto").toString();
-
-    return safeFiles.map((file, idx) => ({
-      kind: "image",
-      src: `${basePath}${file}${bust}`,
-      title: `${prefix} ${idx + 1}`
-    }));
-  };
-
-  // Om man öppnar HTML-filen direkt (file://) kan fetch mot json bli blockad.
-  if (isFileProtocol) {
-    return toItems(LIVEFOTO_FILES_FALLBACK, "Live Foto");
-  }
-
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(manifestUrl + bust, { cache: "no-store", signal: controller.signal });
-    clearTimeout(timeoutId);
-    if (!res.ok) throw new Error("manifest not found");
-
-    const data = await res.json();
-    return toItems(data.files, data.titlePrefix);
-  } catch (e) {
-    return toItems(LIVEFOTO_FILES_FALLBACK, "Live Foto");
-  }
-}
-
-// ===============================
-// Övriga bilder – fotografi (manifest)
-// ===============================
-
 async function createOvrigtItems() {
   const basePath = "assets/portfolio/ovrigt/images/";
   const manifestUrl = "assets/portfolio/ovrigt/manifest.json";
@@ -2158,37 +2076,9 @@ async function loadAlbumManifest(album) {
   }
 }
 
-/*
-  ✅ VIKTIGT: I din PORTFOLIO_ALBUMS ska livefoto-albumet se ut såhär.
-  Byt bara ut din livefoto-del mot denna:
-*/
-const LIVEFOTO_ALBUM_TEMPLATE = {
-  id: "livefoto",
-  title: "Live Foto",
-  type: "bild",
-  desc: "Bilder tagna direkt på scen!",
-  thumb: "assets/portfolio/albums/promo/live.png",
-  items: [], // fylls vid init
-};
-
-// ===============================
-// Init – laddar livefoto först
-// ===============================
-
-// Ersätt din nuvarande "renderAlbums();" längst ner med denna init.
-// (Den kommer själv kalla renderAlbums när livefoto är klart.)
 async function initPortfolio() {
   const catalogLoaded = await syncPortfolioCatalog();
-  // Om du redan har PORTFOLIO_ALBUMS definierad ovan, så hittar vi livefoto-albumet:
-  let liveAlbum = PORTFOLIO_ALBUMS.find(a => a.id === "livefoto");
   const ovrigtAlbum = PORTFOLIO_ALBUMS.find(a => a.id === "ovrigt");
-
-  if (!liveAlbum) {
-    liveAlbum = { ...LIVEFOTO_ALBUM_TEMPLATE };
-    PORTFOLIO_ALBUMS.push(liveAlbum);
-  }
-
-  liveAlbum.items = await createLiveFotoItems();
 
   if (ovrigtAlbum && !catalogLoaded) {
     ovrigtAlbum.items = await createOvrigtItems();
@@ -2196,7 +2086,7 @@ async function initPortfolio() {
 
   // Försök läsa manifest för varje album så lokala videofiler/bilder i mappar tas med
   for (const album of PORTFOLIO_ALBUMS) {
-    if (album.id === "livefoto" || album.id === "ovrigt") continue;
+    if (album.id === "ovrigt") continue;
     // hoppa över om album redan har items
     try {
       await loadAlbumManifest(album);

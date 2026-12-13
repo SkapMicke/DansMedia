@@ -32,17 +32,33 @@
       isolation:isolate;
     }
 
+    .aboutSonyHero__slides{
+      position:absolute;
+      inset:0;
+      z-index:-2;
+    }
+
+    .aboutSonyHero__slides img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      opacity:0;
+      transition:opacity 1s ease;
+    }
+
+    .aboutSonyHero__slides img.is-visible{ opacity:1; }
+
     .aboutSonyHero::before{
       content:"";
       position:absolute;
       inset:0;
       background:
         linear-gradient(90deg, rgba(8,7,5,.94) 0%, rgba(14,11,8,.78) 42%, rgba(14,11,8,.34) 72%, rgba(14,11,8,.72) 100%),
-        radial-gradient(circle at 24% 42%, rgba(211,161,92,.18), transparent 34%),
-        url("assets/foljamed.jpg");
-      background-size:cover;
-      background-position:center;
-      z-index:-2;
+        radial-gradient(circle at 24% 42%, rgba(211,161,92,.18), transparent 34%);
+      z-index:-1;
     }
 
     .aboutSonyHero::after{
@@ -103,6 +119,22 @@
       display:flex;
       flex-wrap:wrap;
       gap:12px;
+    }
+
+    .aboutSonyHero__slideshow{
+      margin-top:24px;
+      padding:5px 0;
+      border:0;
+      border-bottom:1px solid rgba(211,161,92,.65);
+      background:transparent;
+      color:#f0dfc7;
+      font:inherit;
+      font-size:.8rem;
+      cursor:pointer;
+    }
+    .aboutSonyHero__slideshow:focus-visible{
+      outline:2px solid #d3a15c;
+      outline-offset:4px;
     }
 
     .aboutSonyStats{
@@ -353,7 +385,7 @@
       border:1px solid rgba(211,161,92,.22);
       background:
         linear-gradient(90deg, rgba(0,0,0,.80), rgba(0,0,0,.38)),
-        url("assets/foljamed.jpg");
+        url("assets/foljamed.png");
       background-size:cover;
       background-position:center;
       min-height:420px;
@@ -450,6 +482,10 @@
 
   <main>
     <section class="aboutSonyHero">
+      <div class="aboutSonyHero__slides" aria-hidden="true">
+        <img class="is-visible" src="assets/foljamed.png" alt="" />
+        <img alt="" />
+      </div>
       <div class="aboutSonyHero__inner">
         <div class="aboutSonyHero__eyebrow">Om Simon Rosenius</div>
         <h1>Jag dokumenterar dansbandslivet från insidan.</h1>
@@ -460,6 +496,7 @@
           <a class="btn" href="kontakt.html">Kontakta mig</a>
           <a class="btn btn--ghost" href="portfolio.html">Se Band & Uppdrag</a>
         </div>
+        <button class="aboutSonyHero__slideshow" id="about-slideshow-toggle" type="button" hidden>Pausa bildspel</button>
 
         <div class="aboutSonyStats" aria-label="Kort om Simons DansMedia">
           <div class="aboutSonyStat"><strong>Foto</strong><span>Live, backstage och publik</span></div>
@@ -664,5 +701,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="assets/portfolio/gallery-data.js"></script>
+  <script src="about.js"></script>
 </body>
 </html>

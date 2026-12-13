@@ -44,7 +44,7 @@
     img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    img.src = mediaUrl(photo.src);
+    img.src = photo.preview;
     return img;
   }
 
@@ -73,7 +73,7 @@
 
   function updateDialog() {
     const photo = active.images[index];
-    dialogImage.src = image.src;
+    dialogImage.src = photo.display;
     dialogImage.alt = photoTitle(photo);
     dialogCaption.textContent = caption.textContent + " · " + position.textContent;
   }
@@ -84,7 +84,7 @@
     const photo = active.images[index];
     const title = photoTitle(photo);
     image.alt = title;
-    image.src = mediaUrl(photo.src);
+    image.src = photo.preview;
     caption.textContent = title;
     position.textContent = (index + 1) + " / " + count;
 
@@ -229,17 +229,6 @@
       event.stopImmediatePropagation();
     }, true);
   }
-
-  const menuButton = get("menuBtn");
-  const mobileNav = get("mobileNav");
-  menuButton.addEventListener("click", () => {
-    const open = menuButton.getAttribute("aria-expanded") === "false";
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? "St\u00e4ng meny" : "\u00d6ppna meny");
-    menuButton.classList.toggle("is-open", open);
-    mobileNav.classList.toggle("is-open", open);
-    mobileNav.setAttribute("aria-hidden", String(!open));
-  });
 
   if (!albums.length) return;
 

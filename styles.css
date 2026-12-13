@@ -3152,3 +3152,118 @@ picture{
   outline: 2px solid var(--a1);
   outline-offset: 3px;
 }
+
+/* Shared dark, warm treatment for the rest of the site. */
+body .header{
+  background: #18120d;
+  border-bottom: 1px solid rgba(211,161,92,.28);
+}
+body .mobileNav{
+  background: #18120d;
+  border-color: rgba(211,161,92,.28);
+}
+body .btn{
+  border-radius: 2px;
+  background: #d3a15c;
+  color: #18120c;
+  box-shadow: none;
+}
+body .btn--ghost{
+  background: transparent;
+  border-color: rgba(211,161,92,.55);
+  color: #f5efe5;
+}
+body .btn--ghost:hover{ background: rgba(211,161,92,.12); }
+body .contactInfoCard__actions .btn{ border-radius: 2px; }
+body .footer{
+  background: #17110d;
+  border-top: 1px solid rgba(211,161,92,.25);
+}
+body .footer__heading{ color: #d3a15c; }
+body:not(.home-page):not(.portfolio-page){
+  background-image:
+    linear-gradient(180deg, rgba(20,14,9,.94), rgba(30,20,12,.92)),
+    var(--siteBgImage);
+}
+body:not(.home-page) main{
+  color: #f5efe5;
+}
+body:not(.home-page) main h1,
+body:not(.home-page) main h2{
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+body:not(.home-page) main h1{ line-height: 1.03; }
+body:not(.home-page):not(.portfolio-page) main h1{
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  overflow-wrap: anywhere;
+}
+body:not(.home-page) main .section--alt{
+  background: rgba(48,33,21,.84);
+  border-color: rgba(211,161,92,.2);
+}
+body:not(.home-page) main .badge{
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: #d3a15c;
+  box-shadow: none;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body:not(.home-page) main .badge__dot{
+  background: #d3a15c;
+  box-shadow: none;
+}
+body:not(.home-page) main .card,
+body:not(.home-page) main .panel,
+body:not(.home-page) main .step,
+body:not(.home-page) main .contactInfoCard,
+body:not(.home-page) main .infoItem,
+body:not(.home-page) main .storyPanel,
+body:not(.home-page) main .offerCard,
+body:not(.home-page) main .ghostLine,
+body:not(.home-page) main .checkItem,
+body:not(.home-page) main .bigCta,
+body:not(.home-page) main .aboutSonyStat,
+body:not(.home-page) main .aboutQuote,
+body:not(.home-page) main .sonyServiceCard,
+body:not(.home-page) main .aboutTimeline__item,
+body:not(.home-page) main .ctaBar,
+body:not(.home-page) main .pageNav__prev,
+body:not(.home-page) main .pageNav__next{
+  border: 1px solid rgba(211,161,92,.28);
+  border-radius: 3px;
+  background: rgba(35,25,17,.92);
+  box-shadow: none;
+}
+body:not(.home-page) main .pageNav__prev:hover,
+body:not(.home-page) main .pageNav__next:hover,
+body:not(.home-page) main .card:hover,
+body:not(.home-page) main .offerCard:hover{
+  border-color: #d3a15c;
+  background: #302115;
+}
+body:not(.home-page) main .pageNav__arrow{ color: #d3a15c; }
+body:not(.home-page) main .contactInfoCard__row,
+body:not(.home-page) main .contactLink{
+  border-radius: 2px;
+  border-color: rgba(211,161,92,.22);
+  background: rgba(20,14,9,.45);
+}
+body:not(.home-page) main .followImageCard,
+body:not(.home-page) main .aboutPortraitCard{
+  border-radius: 3px;
+  border-color: rgba(211,161,92,.3);
+}
+body:not(.home-page) main .aboutSonyHero::before{
+  background: linear-gradient(90deg, rgba(23,14,8,.95), rgba(30,19,10,.75) 55%, rgba(22,14,8,.4));
+}
+body:not(.home-page) main .aboutFinalCta{
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(23,14,8,.95), rgba(30,19,10,.67)),
+    url("assets/portfolio/Framed/Framed%20(3).png") center / cover;
+}
