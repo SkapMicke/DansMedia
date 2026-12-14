@@ -5,4 +5,5 @@ assets/portfolio/Engdahls/Engdahlz.mp4
 
 # Genereras av npm run build
 assets/portfolio-previews/
+/public/
 
