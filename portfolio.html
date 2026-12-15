@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="portfolio.css" /><link rel="stylesheet" href="films.css"><meta name="gallery-url" content=""><meta name="gallery-key" content="">
 
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -48,7 +48,7 @@
 
       <nav class="nav" aria-label="Huvudmeny">
         <a href="index.html">Hem</a>
-        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a> <a href="/portfolio#filmer">Filmer</a>
         <a href="tjanster.html">Dokumentation & Media</a>
         <a href="om-mig.html">Om mig</a>
         <a href="kontakt.html" class="btn btn--small">Kontakta mig</a>
@@ -65,7 +65,7 @@
     <div class="mobileNav" id="mobileNav" aria-hidden="true">
       <div class="container mobileNav__inner">
         <a href="index.html">Hem</a>
-        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a> <a href="/portfolio#filmer">Filmer</a>
         <a href="tjanster.html">Dokumentation & Media</a>
         <a href="om-mig.html">Om mig</a>
         <a href="kontakt.html" class="btn">Kontakta mig</a>
@@ -81,11 +81,33 @@
           <h1 id="gallery-heading">När musiken<br>tar över.</h1>
         </div>
         <div class="gallery-intro__details">
-          <p>Från scenkanten och ut på dansgolvet. Här samlar jag bilder från spelningar, band och kvällar värda att minnas.</p>
+          <p>Från scenkanten och ut på dansgolvet. Här samlar jag bilder och filmer från spelningar, band och kvällar värda att minnas.</p>
           <a href="#album-list">Bläddra bland album <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
+      <nav id="categories" aria-label="Portfolio">
+        <a id="image-tab" href="#album">Bilder</a><a id="film-tab" href="#filmer">▷ Filmer</a>
+      </nav>
+      <p id="cloud-status" role="status"></p>
+      <section id="films" aria-label="Filmer" hidden>
+        <p id="missing" hidden>Filmen kunde inte hittas. Välj en annan film.</p>
+        <div id="screen">
+          <video id="player" controls playsinline preload="metadata"></video>
+          <h2 id="film-title"></h2><p id="film-views" aria-live="polite"></p>
+          <button id="heart" disabled>♡ Gilla</button> <button id="share">Dela film ↗</button>
+          <p id="film-status" role="status"></p>
+          <h3>Kommentarer</h3>
+          <form id="comment" hidden>
+            <input name="nickname" aria-label="Namn" placeholder="Ditt namn" required maxlength="40">
+            <textarea name="body" aria-label="Kommentar" placeholder="Skriv en offentlig kommentar" required maxlength="500"></textarea>
+            <button name="send">Publicera kommentar</button>
+          </form>
+          <div id="responses"></div>
+        </div>
+        <nav id="film-list" aria-label="Välj film"></nav>
+      </section>
+      <div id="pictures">
       <div id="gallery-viewer" hidden>
         <div class="gallery-toolbar">
           <label for="gallery-album">Album</label>
@@ -137,7 +159,7 @@
         <div class="gallery-album-grid" id="gallery-albums"></div>
       </section>
 
-      <div class="gallery-footer-links">
+      </div><div class="gallery-footer-links"><a href="admin.html">Hantera portfolio</a>
         <a class="btn btn--small" href="kontakt.html">Kontakta mig <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -170,7 +192,7 @@
         <div class="footer__col">
           <div class="footer__heading">Navigering</div>
           <a href="index.html">Hem</a>
-          <a href="portfolio.html">Portfolio</a>
+          <a href="portfolio.html">Portfolio</a> <a href="/portfolio#filmer">Filmer</a>
           <a href="tjanster.html">Dokumentation & Media</a>
           <a href="om-mig.html">Om mig</a>
           <a href="kontakt.html">Kontakta mig</a>
@@ -199,6 +221,6 @@
 
   <script src="script.js"></script>
   <script src="assets/portfolio/gallery-data.js"></script>
-  <script src="portfolio.js"></script>
+  <script src="gallery-cloud.js"></script><script src="films.js"></script><script src="portfolio.js"></script>
 </body>
 </html>

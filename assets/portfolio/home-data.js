@@ -130,14 +130,14 @@ const homepageBands = [
     "id": "blackjack",
     "title": "BlackJack",
     "images": [
+      "BlackJack/DSC02971.JPG",
       "BlackJack/5cb13499-0989-44d1-9844-e60778e8e4e3.png",
       "BlackJack/d9a2f6e9-38ed-41f2-8a10-84379f0999d4.png",
       "BlackJack/BlackJackgrupp.png",
       "BlackJack/1547fc75-6806-42a3-be04-b10340f912f0.png",
       "BlackJack/DSC02995.JPG",
       "BlackJack/DSC02973.JPG",
-      "BlackJack/DSC00196.JPG",
-      "BlackJack/DSC03100.JPG"
+      "BlackJack/DSC00196.JPG"
     ]
   },
   {
@@ -271,13 +271,13 @@ const homepageBands = [
     "title": "Sounders Dansorkester",
     "images": [
       "albums/sounders/images/Sounderselvis.jpg",
-      "Sounders/Sounderselvis.jpg",
       "albums/sounders/images/banner.jpg",
-      "Sounders/banner.jpg",
-      "Sounders/749432718_122131764105227372_3117121349528130458_n.jpg",
-      "Sounders/747653186_122131763931227372_4598490399969840471_n.jpg",
-      "Sounders/749629280_122131764177227372_7159708849835600857_n.jpg",
-      "albums/sounders/images/sounders.jpg"
+      "albums/sounders/images/sounders.jpg",
+      "albums/sounders/videos/1bild.jpg",
+      "albums/sounders/images/halloween.jpg",
+      "albums/sounders/images/tacksundspärlan.jpg",
+      "albums/sounders/images/tackbåt.jpg",
+      "albums/sounders/videos/2bild.jpg"
     ]
   },
   {

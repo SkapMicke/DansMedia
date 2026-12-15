@@ -1,0 +1,1 @@
+self.addEventListener('fetch',event=>{if(event.request.mode==='navigate'&&new URL(event.request.url).pathname==='/admin.html')event.respondWith(fetch(event.request).catch(()=>new Response('Anslut till internet och öppna DansMedia igen.',{headers:{'Content-Type':'text/plain;charset=utf-8'}})))})

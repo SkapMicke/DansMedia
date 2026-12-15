@@ -2107,7 +2107,7 @@ async function initPortfolio() {
 }
 
 // Kör init
-if (!document.querySelector(".photo-portfolio")) initPortfolio();
+if (albumGrid || document.getElementById("homepageCollage")) initPortfolio();
 
 // safety re-render a short time later in case manifests or async loads finish after initial render
 setTimeout(() => {

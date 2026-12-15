@@ -1,4 +1,4 @@
-﻿(() => {
+(async () => { const filmRoute = await setupFilms();
   const get = id => document.getElementById(id);
   const viewer = get("gallery-viewer");
   const select = get("gallery-album");
@@ -84,7 +84,7 @@
     const photo = active.images[index];
     const title = photoTitle(photo);
     image.alt = title;
-    image.src = photo.preview;
+    image.src = photo.display;
     caption.textContent = title;
     position.textContent = (index + 1) + " / " + count;
 
@@ -164,7 +164,7 @@
       album.videos.forEach((source, offset) => {
         const li = document.createElement("li");
         const link = document.createElement("a");
-        link.href = mediaUrl(source);
+        link.href = "#film/" + encodeURIComponent(source);
         link.textContent = "Spela klipp " + (offset + 1);
         li.append(link);
         clipList.append(li);
@@ -179,7 +179,7 @@
     dialog.showModal();
   }
 
-  function updateHash() {
+  function updateHash() { if (filmRoute()) { stop(); return; }
     if (!location.hash || location.hash === "#album") {
       stop();
       active = null;

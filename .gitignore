@@ -7,3 +7,9 @@ assets/portfolio/Engdahls/Engdahlz.mp4
 assets/portfolio-previews/
 /public/
 
+
+.vercel
+
+/node_modules/
+.env
+.env.*

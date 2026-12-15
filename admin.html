@@ -1,0 +1,33 @@
+<!doctype html><html lang="sv"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#18120d">
+<title>DansMedia · Studio</title>
+<link rel="manifest" href="/admin.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/films.css"></head>
+<body class="editor"><main>
+<header><img src="/icon-192.png" width="64" height="64" alt=""><b>DansMedia / Studio</b><a href="/" target="_blank">Se sidan ↗</a></header>
+<section id="welcome"><h1>Din studio</h1>
+<form id="login"><label>Adminlösenord<input required type="password" name="password" autocomplete="current-password"></label><button>Logga in</button></form>
+<details open id="instructions"><summary>Installera på telefonen</summary>
+<button id="install" hidden>Installera appen</button>
+<p><b>iPhone</b> · Öppna i Safari, tryck på Dela och välj Lägg till på hemskärmen.</p>
+<p><b>Android</b> · Öppna i Chrome, tryck på ⋮ och välj Lägg till på startskärmen eller Installera app.</p></details></section>
+<p id="feedback" role="status"></p>
+<section id="dashboard" hidden>
+<nav><button data-tab="publish">Publicera</button><button data-tab="pages">Sidor</button><button data-tab="media">Bibliotek</button><button data-tab="comments">Kommentarer</button></nav>
+<section id="publish"><h2>Ny publicering</h2><form id="upload">
+<label>Album eller filmtitel<input name="album" required maxlength="80" list="bands"></label>
+<datalist id="bands"></datalist>
+<label>Bilder eller filmer<input name="media" type="file" multiple required accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"></label>
+<small>Upp till 250 MB per fil. MP4 med H.264 fungerar på flest telefoner.</small>
+<button>Publicera i portfolio</button></form></section>
+<section id="pages" hidden><h2>Redigera sidan</h2>
+<select id="page" aria-label="Sida"><option value="/">Startsida</option><option value="/portfolio">Portfolio</option><option value="/om-mig">Om mig</option><option value="/tjanster">Tjänster</option><option value="/arrangor">Arrangör</option><option value="/kontakt">Kontakt</option></select>
+<p>Tryck på en markerad text eller bild. Tryck på länkens kant för att ändra adressen.</p>
+<iframe id="preview" title="Förhandsvisning"></iframe>
+<dialog id="edit"><form id="change"><label id="field" for="value"></label><textarea id="value" rows="5" maxlength="5000"></textarea><button>Spara på sidan</button><button type="button" id="reset">Återställ original</button><button type="button" id="cancel">Avbryt</button><span id="error"></span></form></dialog></section>
+<section id="media" hidden><h2>Mobiluppladdningar</h2><div id="library"></div><h2>Fotoalbum i portfolion</h2><select id="albumSelect" aria-label="Album"></select><div id="photos"></div><h2>Filmer från datorn</h2><div id="local"></div></section>
+<section id="comments" hidden><h2>Senaste kommentarer</h2><div id="moderate"></div></section>
+<p><a href="/portfolio#filmer" target="_blank">Se filmer ↗</a> · <button onclick="location.reload()">Logga ut</button></p>
+</section></main>
+<script src="/assets/portfolio/gallery-data.js"></script><script src="/upload.js"></script><script src="/gallery-cloud.js"></script><script src="/admin.js"></script></body></html>
