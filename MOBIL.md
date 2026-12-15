@@ -11,7 +11,7 @@ Kör npm ci och vid ändrade lokala album npm run build. Kontrollera att .vercel
     node scripts/mobile-stage.mjs
     vercel deploy --cwd .vercel/stage-films --prod
 
-Endast denna byggväg innehåller Studio, API, katalog och optimerade bilder tillsammans. Använd en tom stagingmapp vid borttagna lokala filer. Den äldre Supabase-guiden och scripts/gallery.sql används inte i denna version. Inga produktionshemligheter ska kopieras till stage. GitHub publicerar inte automatiskt.
+GitHub-bygget för www.simonsdansmedia.com använder samma filmurval och skickar /api/site till Studio på simons-dansmedia.vercel.app. Den separata Studio-publiceringen ovan innehåller serverfunktionen och den privata lagringen. Publicera den separat vid serverändringar.
 
 ## Lagring
 

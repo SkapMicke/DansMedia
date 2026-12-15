@@ -107,6 +107,10 @@ async function setupFilms() {
     current=null;
     if(!opened)return false;
     try {current=hash==='#filmer'?films.keys().next().value:decodeURIComponent(hash.slice(6))} catch {}
+    // Retired local film links should open the current feature.
+    if(!films.has(current)&&(/^(albums\/sounders\/videos\/[1-9]|ovrigt\/dansfest)\.mp4$/i).test(current)){
+      current='sagnernas-hus-avslutning-2026';
+    }
     const film=films.get(current);
     el('screen').hidden=!film;
     el('missing').hidden=!!film;
